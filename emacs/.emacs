@@ -21,11 +21,11 @@
 
 (electric-pair-mode)
 
-(load-theme 'modus-vivendi-tritanopia :no-confirm)
+;; (load-theme 'modus-vivendi-tinted :no-confirm)
 ;; other Theme I use
 (use-package alabaster-themes
   :config
-  ;; (load-theme 'alabaster-themes-dark :no-confirm)
+  (load-theme 'alabaster-themes-dark :no-confirm)
 )
 
 ;; user-defined functions
@@ -87,7 +87,6 @@
 (global-set-key (kbd "C-c C-c") 'comment-region)
 (global-set-key (kbd "C-,") 'rc/duplicate-line)
 (global-set-key (kbd "C-x C-b") 'ibuffer-other-window)
-(global-set-key (kbd "C-c t") '(lambda () (interactive) (term "/bin/bash")))
 
 ;; from my zg.el user lisp file, saves bookmarks in ~/.emacs.d/url-bookmarks
 (global-set-key (kbd "C-c b l") 'bookmark-link)
@@ -149,6 +148,10 @@
   (setq eglot-autoshutdown t)
   (setq eglot-ignored-server-capabilities '(:inlayHintProvider)))
 
+(with-eval-after-load 'eglot
+  (add-to-list 'eglot-server-programs
+               '(odin-mode . ("ols"))))
+
 ;;line settings and tweaks
 (setq next-line-add-newlines t)
 (add-hook 'prog-mode-hook #'display-line-numbers-mode)
@@ -176,6 +179,10 @@
   (("C-;" . mc/mark-next-like-this)
   ("C-c C-;" . 'mc/mark-all-like-this)))
 
+(use-package ghostel
+  :bind
+  (("C-c t" . ghostel)))
+
 ;; find-dired settings
 (require 'find-dired)
 (setq find-ls-option '("-exec ls -ldh {} +" . "-ldh"))
@@ -189,6 +196,7 @@
 ;; dired mode details
 (setf dired-kill-when-opening-new-dired-buffer t)
 (add-hook 'dired-mode-hook (lambda () (dired-hide-details-mode 1)))
+(setq dired-listing-switches "-alh")
 
 ;; consult stuff
 (use-package consult
@@ -204,6 +212,8 @@
   (golden-ratio-mode t)
   (golden-ratio-adjust 1.15))
 
+;; Language specific stuff ---
+
 ;; repl for interacting with janet
 (add-to-list 'load-path
              (expand-file-name "~/.emacs.d/ajrepl"))
@@ -211,3 +221,7 @@
 (require 'ajrepl)
 (add-hook 'janet-mode-hook
           #'ajrepl-interaction-mode)
+
+(add-to-list 'load-path "~/.emacs.d/odin-mode.el")
+(load "~/.emacs.d/odin-mode.el")
+

@@ -15,7 +15,7 @@
       *normal-border-color* "#4d4d4d"
       *selected-window-border-color* "#ffffff")
 
-(run-shell-command "feh --bg-fill ~/Pictures/Albert_Bierstadt_-_California_Spring_-_Google_Art_Project.jpg")
+(run-shell-command "feh --bg-fill ~/Pictures/asia_sundial.jpg")
 
 ;;; Helper commands
 (defcommand launch-terminal () ()
@@ -34,6 +34,11 @@
   (run-shell-command
    "scrot -s ~/Pictures/Screenshots/%Y%m%d-%H%M%S.png"))
 
+(defcommand ocr-screen () ()
+  "Select a screen region, OCR it, and copy the text to the clipboard."
+  (run-shell-command
+   "d=$(mktemp -d) && scrot -s \"$d/capture.png\" && tesseract-ocr \"$d/capture.png\" stdout -l eng | xclip -selection clipboard; rm -rf \"$d\""))
+
 ;;; Key bindings
 
 (define-key *root-map* (kbd "w") "windowlist-by-class")
@@ -48,11 +53,12 @@
 (define-key *root-map* (kbd "G") "launch-firefox")
 
 ;; rofi commands
-(define-key *top-map* (kbd "s-o") "exec rofi -show window")
-(define-key *top-map* (kbd "s-d") "exec rofi -show run")
+;; (define-key *top-map* (kbd "s-o") "exec rofi -show window")
+;; (define-key *top-map* (kbd "s-d") "exec rofi -show run")
 	    	    
 (define-key *root-map* (kbd "L") "launch-lock-screen")
 (define-key *root-map* (kbd "z") "take-screenshot")
+(define-key *root-map* (kbd "Z") "ocr-screen")
 
 (define-key *root-map* (kbd "h") "move-focus left")
 (define-key *root-map* (kbd "j") "move-focus down")
@@ -91,3 +97,4 @@
 
 ;; Enable it; do not use (mode-line), which toggles its state.
 (enable-mode-line (current-screen) (current-head) t)
+
