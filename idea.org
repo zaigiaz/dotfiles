@@ -1,0 +1,40 @@
+* Overview
+
+Projects for C or other systems programming languages
+
+** Project Ideas
+
+- File-Based Database system for UNIX systems in C
+- Build Delta-Algorithm for text
+- Build Hashing Algorithms in C (FNV1A, UXX-Hash64)
+- Make generative bitmap art with stb_image_write :: https://solarianprogrammer.com/2019/06/10/c-programming-reading-writing-images-stb_image-libraries/
+- Spell-Checker with Trie
+
+- Graph Algorithms and Graph Structure in C (Djistrika, Floyd-Warshall, Min-Cut, etc)
+- Version Control System in C
+- TCP/UDP IRC Server in C
+- make Unix Daemon in C with capabilities
+
+- Explore Testing Suites and Frameworks for C
+
+- play around with inotify and io_uring and make application for it.
+- play around with FUSE and try and make filesystem
+
+
+- Take Graph algorithms and DSA and try to make DAG-focused software in C
+  
+- Re-implement a basic version of malloc with block-merging and splitting like buddy allocater
+  and pointer alignment
+
+- Sqlite system Introduction and approach in C
+
+- Raylib Example Triangle and animated bouncing circles
+- Raylib Rainbow
+- Raylib Visual-Novel Format Engine (for my own books in the future) (stb-truetype or freetype)
+- SDL2 or SDL3 exploration and basic Graphics Programming https://www.youtube.com/watch?v=wDWKUvTKCaw
+- TinyGL or PortableGL Programming
+
+- Make shmup game-engine for raylib or sdl (use aseprite and .bmp for images and other stuff)
+- UI with SDL or Raylib
+
+
