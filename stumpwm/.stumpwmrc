@@ -15,6 +15,11 @@
       *normal-border-color* "#4d4d4d"
       *selected-window-border-color* "#ffffff")
 
+;; center everything
+(set-normal-gravity :center)
+(setf *message-window-gravity* :center
+      *input-window-gravity* :center)
+
 (run-shell-command "feh --bg-fill ~/Pictures/asia_sundial.jpg")
 
 ;;; Helper commands
